@@ -6,6 +6,15 @@ import App from './App.jsx'
 import Home from './Home.jsx';
 import Shop from './Shop.jsx';
 import Cart from './Cart.jsx'
+import ProductDetail from './ProductDetail.jsx'
+
+// Suppress Three.js deprecation warning for THREE.Clock (coming from library internals)
+const originalWarn = console.warn;
+console.warn = (...args) => {
+  if (typeof args[0] === 'string' && args[0].includes('THREE.Clock')) return;
+  originalWarn(...args);
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -18,6 +27,10 @@ const router = createBrowserRouter([
       {
         path: "shop",
         element: <Shop />,
+      },
+      {
+        path: "product/:id",
+        element: <ProductDetail />,
       },
       {
         path: "cart",
