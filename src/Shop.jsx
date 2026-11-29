@@ -24,13 +24,13 @@ const PRODUCTS_3D = [
   },
   {
     id: 3,
-    name: "Robot Expressive Bot",
-    price: 349.00,
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500",
-    description: "An animated rigged robot character model complete with expressive personality, joints, and clean geometry.",
-    modelUrl: "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
-    category: "Robotics",
-    rating: { rate: 4.7, count: 215 }
+    name: "Harry Potter Funko Pop",
+    price: 129.00,
+    image: "/hp-photo.webp",
+    description: "Collectible Harry Potter vinyl figure Funko Pop 3D model with exquisite detail and magical charm.",
+    modelUrl: "/harry-potter.stl",
+    category: "Collectibles",
+    rating: { rate: 4.9, count: 184 }
   },
   {
     id: 4,
@@ -66,5 +66,6 @@ function Shop(){
 }
 
 export default Shop;
+
 
 

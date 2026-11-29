@@ -1,6 +1,7 @@
 import React, { useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { OrbitControls, Environment, Center, useGLTF } from '@react-three/drei';
+import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 
 function GLTFModel({ url }) {
   const groupRef = useRef();
@@ -15,6 +16,25 @@ function GLTFModel({ url }) {
   return (
     <group ref={groupRef}>
       <primitive object={scene} />
+    </group>
+  );
+}
+
+function STLModel({ url }) {
+  const groupRef = useRef();
+  const geometry = useLoader(STLLoader, url);
+
+  useFrame((state, delta) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * 0.3;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      <mesh geometry={geometry}>
+        <meshStandardMaterial color="#d97706" metalness={0.2} roughness={0.5} />
+      </mesh>
     </group>
   );
 }
@@ -64,7 +84,11 @@ export default function ProductCanvas({ product, height = '220px', enableZoom = 
         <Suspense fallback={null}>
           <Center>
             <ModelErrorBoundary productId={productId}>
-              <GLTFModel url={modelUrl} />
+              {modelUrl.endsWith('.stl') ? (
+                <STLModel url={modelUrl} />
+              ) : (
+                <GLTFModel url={modelUrl} />
+              )}
             </ModelErrorBoundary>
           </Center>
         </Suspense>
@@ -74,3 +98,4 @@ export default function ProductCanvas({ product, height = '220px', enableZoom = 
     </div>
   );
 }
+
