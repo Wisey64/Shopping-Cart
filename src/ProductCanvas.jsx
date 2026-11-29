@@ -1,6 +1,6 @@
 import React, { useRef, Suspense } from 'react';
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { OrbitControls, Environment, Center, useGLTF } from '@react-three/drei';
+import { OrbitControls, Environment, Center, Bounds, useGLTF } from '@react-three/drei';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 
 function GLTFModel({ url }) {
@@ -78,19 +78,21 @@ export default function ProductCanvas({ product, height = '220px', enableZoom = 
 
   return (
     <div style={{ width: '100%', height, position: 'relative', borderRadius: '8px', overflow: 'hidden', background: 'rgba(0,0,0,0.04)' }}>
-      <Canvas camera={{ position: [0, 5, 10], fov: 45 }}>
-        <ambientLight intensity={0.8} />
+      <Canvas camera={{ position: [0, 2, 5], fov: 45 }}>
+        <ambientLight intensity={0.9} />
         <directionalLight position={[5, 10, 5]} intensity={1.5} />
         <Suspense fallback={null}>
-          <Center>
-            <ModelErrorBoundary productId={productId}>
-              {modelUrl.endsWith('.stl') ? (
-                <STLModel url={modelUrl} />
-              ) : (
-                <GLTFModel url={modelUrl} />
-              )}
-            </ModelErrorBoundary>
-          </Center>
+          <Bounds fit clip observe margin={1.2}>
+            <Center>
+              <ModelErrorBoundary productId={productId}>
+                {modelUrl.endsWith('.stl') ? (
+                  <STLModel url={modelUrl} />
+                ) : (
+                  <GLTFModel url={modelUrl} />
+                )}
+              </ModelErrorBoundary>
+            </Center>
+          </Bounds>
         </Suspense>
         <Environment preset="studio" />
         <OrbitControls enableZoom={enableZoom} autoRotate={!modelUrl.includes('watch-exploded')} autoRotateSpeed={1.5} />
@@ -98,4 +100,5 @@ export default function ProductCanvas({ product, height = '220px', enableZoom = 
     </div>
   );
 }
+
 
