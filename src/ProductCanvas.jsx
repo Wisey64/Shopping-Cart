@@ -3,6 +3,9 @@ import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { OrbitControls, Environment, Center, Bounds, useGLTF } from '@react-three/drei';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 
+/**
+ * Renders GLTF/GLB 3D models with smooth rotation animation.
+ */
 function GLTFModel({ url }) {
   const groupRef = useRef();
   const { scene } = useGLTF(url);
@@ -20,6 +23,9 @@ function GLTFModel({ url }) {
   );
 }
 
+/**
+ * Renders STL 3D models (e.g. Funko Pops) with PBR materials and rotation.
+ */
 function STLModel({ url }) {
   const groupRef = useRef();
   const geometry = useLoader(STLLoader, url);
@@ -39,6 +45,9 @@ function STLModel({ url }) {
   );
 }
 
+/**
+ * Fallback animated geometric shape if a 3D model fails to load.
+ */
 function FallbackProduct({ id }) {
   const meshRef = useRef();
   useFrame((state, delta) => {
@@ -56,6 +65,9 @@ function FallbackProduct({ id }) {
   );
 }
 
+/**
+ * Error boundary to catch 3D loading failures gracefully.
+ */
 class ModelErrorBoundary extends React.Component {
   state = { hasError: false };
   static getDerivedStateFromError() {
@@ -72,6 +84,10 @@ class ModelErrorBoundary extends React.Component {
   }
 }
 
+/**
+ * Reusable 3D Product Viewport Canvas component.
+ * Features automatic bounding box framing (<Bounds>), studio lighting, and orbit controls.
+ */
 export default function ProductCanvas({ product, height = '220px', enableZoom = false }) {
   const modelUrl = product?.modelUrl || '/models/watch-exploded.glb';
   const productId = product?.id || 1;
@@ -100,5 +116,6 @@ export default function ProductCanvas({ product, height = '220px', enableZoom = 
     </div>
   );
 }
+
 
 
