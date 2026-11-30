@@ -26,7 +26,7 @@ const PRODUCTS_3D = [
     id: 3,
     name: "Harry Potter Funko Pop",
     price: 129.00,
-    image: "/photo_2024-10-06_21-51-29.png",
+    image: "/hp-photo.png",
     description: "Collectible Harry Potter vinyl figure Funko Pop 3D model with exquisite detail and magical charm.",
     modelUrl: "/harry-potter.stl",
     category: "Collectibles",
@@ -66,6 +66,7 @@ function Shop(){
 }
 
 export default Shop;
+
 
 
 
