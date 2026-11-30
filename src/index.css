@@ -776,5 +776,23 @@ body {
   border-color: var(--border) !important;
 }
 
+/* ─── Product Detail Dark Mode Fixes ──────────────────────── */
+.dark div[style*="maxWidth: '1000px'"] {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+}
+.dark div[style*="maxWidth: '1000px'"] h1 {
+  color: var(--text-primary) !important;
+}
+.dark div[style*="maxWidth: '1000px'"] p {
+  color: var(--text-secondary) !important;
+}
+.dark div[style*="maxWidth: '1000px'"] div[style*="border-top"] {
+  border-color: var(--border) !important;
+  color: var(--text-muted) !important;
+}
+
+
 
 
