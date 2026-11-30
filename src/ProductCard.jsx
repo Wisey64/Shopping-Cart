@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import ProductCanvas from './ProductCanvas';
 
 function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}){
   const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [viewMode, setViewMode] = useState('3d');
-  const navigate = useNavigate();
 
   function handleAddToCart() {
     addToCart({ id, name, price, imgurl }, selectedQuantity);
@@ -24,7 +23,7 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
   const shortDescription = description.split(' ').slice(0, 14).join(' ') + (description.split(' ').length > 14 ? '...' : '');
 
   return (
-    <div className='card' style={{ padding: '16px', display: 'flex', flexDirection: 'column', background: 'var(--surface)', color: 'var(--text-primary)' }}>
+    <div className="card" style={{ padding: '16px', display: 'flex', flexDirection: 'column', background: 'var(--surface)', color: 'var(--text-primary)' }}>
       <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: '4px' }}>
           <button 
@@ -43,25 +42,25 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
       </div>
 
       {viewMode === '3d' ? (
-        <ProductCanvas product={{ id, name, price, modelUrl }} height='200px' />
+        <ProductCanvas product={{ id, name, price, modelUrl }} height="200px" />
       ) : (
-        <img src={imgurl} alt={name} className='productimg' style={{ height: '200px', objectFit: 'contain', width: '100%', borderRadius: '8px', background: 'var(--surface-2)' }} />
+        <img src={imgurl} alt={name} className="productimg" style={{ height: '200px', objectFit: 'contain', width: '100%', borderRadius: '8px', background: 'var(--surface-2)' }} />
       )}
 
-      <h2 className='name' style={{ marginTop: '12px', padding: '0 0 4px', color: 'var(--text-primary)' }}>{name}</h2>
-      <p className='description' style={{ padding: '0 0 8px', color: 'var(--text-secondary)' }}>{shortDescription}</p>
-      <h2 className='price' style={{ padding: '0 0 12px' }}>{price}</h2>
+      <h2 className="name" style={{ marginTop: '12px', padding: '0 0 4px', color: 'var(--text-primary)' }}>{name}</h2>
+      <p className="description" style={{ padding: '0 0 8px', color: 'var(--text-secondary)' }}>{shortDescription}</p>
+      <h2 className="price" style={{ padding: '0 0 12px', color: 'var(--accent)' }}>{'$' + price}</h2>
 
-      <div className='quantitydiv' style={{ padding: '0 0 12px' }}>
-        <button className='decrement' onClick={handledecrement}>-</button>
-        <span className='quantityinput'>{selectedQuantity}</span>
-        <button className='increment' onClick={handleincrement}>+</button>
+      <div className="quantitydiv" style={{ padding: '0 0 12px' }}>
+        <button className="decrement" onClick={handledecrement}>-</button>
+        <span className="quantityinput">{selectedQuantity}</span>
+        <button className="increment" onClick={handleincrement}>+</button>
       </div>
 
       <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
-        <button className='addtocart' onClick={handleAddToCart} style={{ margin: 0, flex: 1 }}>Add to Cart</button>
-        <button 
-          onClick={() => navigate(/product/)}
+        <button className="addtocart" onClick={handleAddToCart} style={{ margin: 0, flex: 1 }}>Add to Cart</button>
+        <Link 
+          to={'/product/' + id}
           style={{ 
             display: 'flex', 
             alignItems: 'center', 
@@ -72,13 +71,12 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
             borderRadius: 'var(--radius)', 
             fontSize: '13px', 
             fontWeight: '600', 
-            border: '1px solid var(--border)',
-            cursor: 'pointer'
+            textDecoration: 'none',
+            border: '1px solid var(--border)'
           }}
-          title='View Details'
         >
-          ?? Details
-        </button>
+          View Details
+        </Link>
       </div>
     </div>
   );
