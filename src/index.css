@@ -725,4 +725,56 @@ footer,
 /* ─── SELECTION ──────────────────────────────────────────── */
 ::selection { background: var(--accent-subtle); color: var(--text-primary); }
 
+/* ─── DARK BLUISH THEME ──────────────────────────────────── */
+.dark {
+  --bg:            #0f172a;   /* Rich slate blue dark background */
+  --surface:       #1e293b;   /* Slate 800 surface */
+  --surface-2:     #334155;   /* Slate 700 */
+  --surface-3:     #475569;   /* Slate 600 */
+  --border:        #334155;   
+  --border-focus:  #818cf8;
+
+  --text-primary:  #f8fafc;   /* Slate 50 */
+  --text-secondary:#94a3b8;   /* Slate 400 */
+  --text-muted:    #64748b;   
+  --text-inverse:  #0f172a;
+
+  --accent:        #6366f1;   /* Indigo 500 */
+  --accent-hover:  #4f46e5;
+  --accent-light:  #1e1b4b;
+  --accent-subtle: #312e81;
+
+  --success:       #34d399;
+  --success-bg:    #064e3b;
+  --error:         #f87171;
+  --error-bg:      #7f1d1d;
+
+  --shadow-card:   0 0 0 1px var(--border), 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.dark .navbar {
+  background: rgba(15, 23, 42, 0.88);
+  border-bottom: 1px solid var(--border);
+}
+
+body {
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.dark .card,
+.dark .receiptdiv,
+.dark div[style*="background: #fff"],
+.dark div[style*="background: rgb(255, 255, 255)"],
+.dark div[style*="background: white"] {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark input, .dark select, .dark textarea {
+  background: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+
 

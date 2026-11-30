@@ -1,11 +1,24 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import NavBar from './navbar'
-import Home from './Home'
-import Shop from './Shop'
 import { Outlet } from 'react-router'
 
 function App(){
   const [Cart,setCart] = useState([])
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('lumina_theme') === 'dark';
+  });
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('lumina_theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('lumina_theme', 'light');
+    }
+  }, [darkMode]);
+
+  const toggleDarkMode = () => setDarkMode(prev => !prev);
 
   function updateCartQuantity(id,quantity){
     setCart(prevCart => prevCart.map((item)=> item.id === id
@@ -56,12 +69,13 @@ function App(){
   }
   return(
     <>
-      <NavBar cartCount={Cart.length}></NavBar>
+      <NavBar cartCount={Cart.length} darkMode={darkMode} toggleDarkMode={toggleDarkMode}></NavBar>
       <Outlet context={{ addToCart,increaseCartQuantity,decreaseCartQuantity,
-        updateCartQuantity,getGrandTotal, Cart,removeFromCart }}></Outlet>
+        updateCartQuantity,getGrandTotal, Cart,removeFromCart, darkMode, toggleDarkMode }}></Outlet>
 
     </>
   )
 }
 
 export default App
+
