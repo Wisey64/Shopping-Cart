@@ -1,80 +1,86 @@
-import { useState } from "react";
-import React from "react";
-import { Link } from "react-router";
-import ProductCanvas from "./ProductCanvas";
+import { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router';
+import ProductCanvas from './ProductCanvas';
 
 function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}){
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const [viewMode, setViewMode] = useState('3d');
 
-const [selectedQuantity, setSelectedQuantity] = useState(1);
-const [viewMode, setViewMode] = useState('3d');
+  function handleAddToCart() {
+    addToCart({ id, name, price, imgurl }, selectedQuantity);
+  }
 
-function handleAddToCart() {
-  addToCart(
-    {
-      id,
-      name,
-      price,
-      imgurl
-    },
-    selectedQuantity
-  );
-}
+  function handleincrement(){
+    setSelectedQuantity(prev => prev + 1);
+  }
 
-function handleincrement(){
-     setSelectedQuantity(prev => prev+1)
-}
+  function handledecrement(){
+    if(selectedQuantity === 1) return;
+    else { setSelectedQuantity(prev => prev - 1); }
+  }
 
-function handledecrement(){
-    if(selectedQuantity===1) return
-    else{setSelectedQuantity(prev => prev-1)}
-}
+  const shortDescription = description.split(' ').slice(0, 14).join(' ') + (description.split(' ').length > 14 ? '...' : '');
 
-const shortDescription = description.split(' ').slice(0, 18).join(' ') + (description.split(' ').length > 18 ? '...' : '');
-    return(
-    <>
-      <div className="card">
-        <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link 
-            to={`/product/${id}`}
-            style={{ fontSize: '13px', color: '#4f46e5', textDecoration: 'none', fontWeight: '600' }}
+  return (
+    <div className='card' style={{ padding: '16px', display: 'flex', flexDirection: 'column', background: 'var(--surface)', color: 'var(--text-primary)' }}>
+      <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '4px' }}>
+          <button 
+            onClick={() => setViewMode('3d')} 
+            style={{ background: viewMode === '3d' ? 'var(--accent)' : 'var(--surface-3)', color: viewMode === '3d' ? '#fff' : 'var(--text-primary)', border: 'none', padding: '3px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', fontWeight: '600' }}
           >
-            🔍 View Details & 3D &rarr;
-          </Link>
-          <div style={{ display: 'flex', gap: '4px' }}>
-            <button 
-              onClick={() => setViewMode('3d')} 
-              style={{ background: viewMode === '3d' ? '#4f46e5' : '#e5e7eb', color: viewMode === '3d' ? '#fff' : '#374151', border: 'none', padding: '2px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: '500' }}
-            >
-              3D View
-            </button>
-            <button 
-              onClick={() => setViewMode('2d')} 
-              style={{ background: viewMode === '2d' ? '#4f46e5' : '#e5e7eb', color: viewMode === '2d' ? '#fff' : '#374151', border: 'none', padding: '2px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: '500' }}
-            >
-              Photo
-            </button>
-          </div>
+            3D View
+          </button>
+          <button 
+            onClick={() => setViewMode('2d')} 
+            style={{ background: viewMode === '2d' ? 'var(--accent)' : 'var(--surface-3)', color: viewMode === '2d' ? '#fff' : 'var(--text-primary)', border: 'none', padding: '3px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', fontWeight: '600' }}
+          >
+            Photo
+          </button>
         </div>
-
-        {viewMode === '3d' ? (
-          <ProductCanvas product={{ id, name, price, modelUrl }} />
-        ) : (
-          <img src={imgurl} alt={name} className="productimg" style={{ height: '220px', objectFit: 'contain', width: '100%' }} />
-        )}
-
-        <h2 className="name">{name}</h2>
-        <p className="description">{shortDescription}</p>
-        <h2 className="price">${price}</h2>
-        <div className="quantitydiv">
-  <button className="decrement" onClick={handledecrement}>-</button>
-  <span className="quantityinput">{selectedQuantity}</span>
-  <button className="increment" onClick={handleincrement}>+</button>
-</div>
-        <button className="addtocart"  onClick={handleAddToCart} >Add to Cart</button>
-        
       </div>
-    </>
-    )
+
+      {viewMode === '3d' ? (
+        <ProductCanvas product={{ id, name, price, modelUrl }} height='200px' />
+      ) : (
+        <img src={imgurl} alt={name} className='productimg' style={{ height: '200px', objectFit: 'contain', width: '100%', borderRadius: '8px', background: 'var(--surface-2)' }} />
+      )}
+
+      <h2 className='name' style={{ marginTop: '12px', padding: '0 0 4px', color: 'var(--text-primary)' }}>{name}</h2>
+      <p className='description' style={{ padding: '0 0 8px', color: 'var(--text-secondary)' }}>{shortDescription}</p>
+      <h2 className='price' style={{ padding: '0 0 12px', color: 'var(--accent)' }}></h2>
+
+      <div className='quantitydiv' style={{ padding: '0 0 12px' }}>
+        <button className='decrement' onClick={handledecrement}>-</button>
+        <span className='quantityinput'>{selectedQuantity}</span>
+        <button className='increment' onClick={handleincrement}>+</button>
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+        <button className='addtocart' onClick={handleAddToCart} style={{ margin: 0, flex: 1 }}>Add to Cart</button>
+        <Link 
+          to={/product/}
+          style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            padding: '10px 14px', 
+            background: 'var(--surface-2)', 
+            color: 'var(--accent)', 
+            borderRadius: 'var(--radius)', 
+            fontSize: '13px', 
+            fontWeight: '600', 
+            textDecoration: 'none',
+            border: '1px solid var(--border)'
+          }}
+          title='View Details'
+        >
+          ?? Details
+        </Link>
+      </div>
+    </div>
+  );
 }
 
 export default ProductCard;
