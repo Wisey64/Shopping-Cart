@@ -628,11 +628,23 @@ footer,
 }
 
 /* ─── RESPONSIVE ─────────────────────────────────────────── */
+
 @media (max-width: 900px) {
   .cartitemconstainer {
     grid-template-columns: 1fr;
     padding: 32px 20px;
   }
+  .cart-items-list {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .receiptdiv {
+    grid-column: 1 / -1;
+    order: 2;
+    position: static;
+  }
+}
+
 
   .receiptdiv {
     position: static;
