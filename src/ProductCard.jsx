@@ -57,7 +57,7 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
         <button className='increment' onClick={handleincrement}>+</button>
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
+      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', position: 'relative', zIndex: 5 }}>
         <button className='addtocart' onClick={handleAddToCart} style={{ margin: 0, flex: 1 }}>Add to Cart</button>
         <Link 
           to={/product/}
@@ -72,7 +72,9 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
             fontSize: '13px', 
             fontWeight: '600', 
             textDecoration: 'none',
-            border: '1px solid var(--border)'
+            border: '1px solid var(--border)',
+            cursor: 'pointer',
+            zIndex: 10
           }}
           title='View Details'
         >
