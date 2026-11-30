@@ -1,20 +1,17 @@
-import React from "react";
-import { Link } from "react-router";
+import React from 'react';
+import { Link } from 'react-router';
 
-function NavBar({ cartCount, darkMode, toggleDarkMode }) {
+function NavBar({ cartCount }) {
   return (
-    <div className="navbar">
-      <div className="leftnav">
-        <img src="/cart-icon-28356.png" alt="logo" className="storelogo" />
-        <h1 className="mystore">lumina</h1>
+    <div className='navbar'>
+      <div className='leftnav'>
+        <img src='/cart.svg' alt='logo' className='storelogo' />
+        <h1 className='mystore'>lumina</h1>
       </div>
-      <div className="rightnav">
-        <Link to="/"><button>Home</button></Link>
-        <Link to="shop"><button>Shop</button></Link>
-        <button onClick={toggleDarkMode} title="Toggle dark bluish theme" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          {darkMode ? '☀️ Light' : '🌙 Dark'}
-        </button>
-        <Link to="cart">
+      <div className='rightnav'>
+        <Link to='/'><button>Home</button></Link>
+        <Link to='shop'><button>Shop</button></Link>
+        <Link to='cart'>
           <button style={{ position: 'relative' }}>
             Cart
             {cartCount > 0 && (
