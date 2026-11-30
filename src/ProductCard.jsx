@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import React from 'react';
-import { Link } from 'react-router';
+import { useNavigate } from 'react-router';
 import ProductCanvas from './ProductCanvas';
 
 function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}){
   const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [viewMode, setViewMode] = useState('3d');
+  const navigate = useNavigate();
 
   function handleAddToCart() {
     addToCart({ id, name, price, imgurl }, selectedQuantity);
@@ -49,7 +50,7 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
 
       <h2 className='name' style={{ marginTop: '12px', padding: '0 0 4px', color: 'var(--text-primary)' }}>{name}</h2>
       <p className='description' style={{ padding: '0 0 8px', color: 'var(--text-secondary)' }}>{shortDescription}</p>
-      <h2 className='price' style={{ padding: '0 0 12px', color: 'var(--accent)' }}></h2>
+      <h2 className='price' style={{ padding: '0 0 12px' }}>{price}</h2>
 
       <div className='quantitydiv' style={{ padding: '0 0 12px' }}>
         <button className='decrement' onClick={handledecrement}>-</button>
@@ -57,10 +58,10 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
         <button className='increment' onClick={handleincrement}>+</button>
       </div>
 
-      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', position: 'relative', zIndex: 5 }}>
+      <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
         <button className='addtocart' onClick={handleAddToCart} style={{ margin: 0, flex: 1 }}>Add to Cart</button>
-        <Link 
-          to={/product/}
+        <button 
+          onClick={() => navigate(/product/)}
           style={{ 
             display: 'flex', 
             alignItems: 'center', 
@@ -71,15 +72,13 @@ function ProductCard({name, imgurl, id, price, description, modelUrl, addToCart}
             borderRadius: 'var(--radius)', 
             fontSize: '13px', 
             fontWeight: '600', 
-            textDecoration: 'none',
             border: '1px solid var(--border)',
-            cursor: 'pointer',
-            zIndex: 10
+            cursor: 'pointer'
           }}
           title='View Details'
         >
           ?? Details
-        </Link>
+        </button>
       </div>
     </div>
   );
